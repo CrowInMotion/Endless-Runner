@@ -14,7 +14,7 @@ public class SimpleParallax : MonoBehaviour
     public Vector2 autoScrollSpeed;
     public float imageOverlap;
     public bool oneImage;
-    //ability to keep track fo all images needed to parallax
+    //ability to keep track of all images needed to parallax
     private List<Transform> imageTransforms = new();
     //width of sprite after accounting for overlap
     private float imageDistance;

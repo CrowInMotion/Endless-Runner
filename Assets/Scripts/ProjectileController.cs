@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class ProjectileController : MonoBehaviour
@@ -6,25 +7,39 @@ public class ProjectileController : MonoBehaviour
 
     [SerializeField]
     private float bulletSpeed = 5f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
+    [SerializeField]
+    private float bulletLifetime = 5f;
+
+    [SerializeField]
+    private LayerMask collisionLayers;
+
+    private float travelSpeed;
+
     void Update()
     {
-        moveBullet();
+        if (isBulletMoving)
+        {
+            transform.Translate(Vector2.right * travelSpeed * Time.deltaTime, Space.Self);
+        }
     }
 
-    private void moveBullet()
+    // Initializes the projectile's movement
+    public void moveBullet(float s)
     {
-        transform.Translate(Vector2.right * bulletSpeed * Time.deltaTime);
+        travelSpeed = bulletSpeed + s;
+        isBulletMoving = true;
+
+        Destroy(gameObject, bulletLifetime);
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    // Destroys the projectile upon hitting a valid object
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        Destroy(gameObject);
+        if ((collisionLayers.value & (1 << collision.gameObject.layer)) != 0)
+        {
+            Destroy(gameObject);
+            Debug.Log("Bullet Destroyed");
+        }
     }
 }

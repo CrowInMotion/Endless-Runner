@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -23,16 +24,11 @@ public class PlayerController : MonoBehaviour
     public int maxJumps;
 
     private int curJumps;
-    private float inputHorizontal;
 
     private float keyboardInput;
     private float buttonInput;
     private bool isButtonJump = false;
-
-    [SerializeField] 
-    private float leftDrag = 1.5f;
-
-
+    private bool isWeaponEquipped = false;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -55,19 +51,14 @@ public class PlayerController : MonoBehaviour
 
         //Check for keyboard input every frame
         keyboardInput = Input.GetAxisRaw("Horizontal");
-
-        if (playerLives == 1)
-        {
-            playerAnimator.SetBool("isLastLife", true);
-        }
-
-        else
-        {
-            playerAnimator.SetBool("isLastLife", false);
-        }
     }
 
     private void FixedUpdate()
+    {
+        movePlayer();
+    }
+
+    private void movePlayer()
     {
         float movementInput;
 
@@ -81,8 +72,7 @@ public class PlayerController : MonoBehaviour
             movementInput = buttonInput;
         }
 
-        //Left drag is applied to player input and movementSpeed
-        float horizontalVelocity = (movementInput * movementSpeed) - leftDrag;
+        float horizontalVelocity = (movementInput * movementSpeed);
 
         rb.linearVelocity = new Vector2(horizontalVelocity, rb.linearVelocityY);
     }
@@ -137,20 +127,39 @@ public class PlayerController : MonoBehaviour
         isButtonJump = true;
     }
 
+    private void jump()
+    {
+        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Joystick1Button1) || isButtonJump)
+        {
+            if (curJumps != 0)
+            {
+                curJumps--;
+                //playerAnimator.SetBool("isJumping", true);
+                rb.linearVelocity = new Vector2(rb.linearVelocityX, jumpForce);
+                isButtonJump = false;
+            }
+        }
+    }
 
     private void useWeapon()
     {
-        if (Input.GetKeyDown(KeyCode.E) && weaponManager.getIsReloading() == false)
+        if (isWeaponEquipped)
         {
-            weaponManager.shootWeapon();
+            if (Input.GetKeyDown(KeyCode.E) && weaponManager.getIsReloading() == false)
+            {
+                weaponManager.filterWeapon(movementSpeed);
+            }
         }
     }
 
     private void reloadWeapon()
     {
-        if (Input.GetKeyDown(KeyCode.R) && weaponManager.getIsReloading() == false)
+        if (isWeaponEquipped)
         {
-            weaponManager.reloadWeapon();
+            if (Input.GetKeyDown(KeyCode.R) && weaponManager.getIsReloading() == false)
+            {
+                weaponManager.reloadWeapon();
+            }
         }
     }
 
@@ -166,19 +175,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void jump()
-    {
-        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Joystick1Button1) || isButtonJump)
-        {
-            if (curJumps != 0)
-            {
-                curJumps--;
-                //playerAnimator.SetBool("isJumping", true);
-                rb.linearVelocity = new Vector2(rb.linearVelocityX, jumpForce);
-                isButtonJump = false;
-            }
-        }
-    }
+
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -188,19 +185,13 @@ public class PlayerController : MonoBehaviour
             //playerAnimator.SetBool("isJumping", false);
             //playerAnimator.SetBool("isWalking", false);
         }
-
-        //Game is over if player collides with the player killer
-        if (collision.gameObject.CompareTag("PlayerKiller"))
-        {
-            Destroy(this.gameObject);
-            gameManagerScript.gameOver();
-        }
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Pistol"))
+        if (collision.gameObject.CompareTag("Pistol") || collision.gameObject.CompareTag("Shotgun"))
         {
             weaponManager.equipGun(collision.gameObject);
+            isWeaponEquipped = true;
         }
     }
 }

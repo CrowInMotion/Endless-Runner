@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CollectibleController : MonoBehaviour
+public class OutOfBoundsController : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

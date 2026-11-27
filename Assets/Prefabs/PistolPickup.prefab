@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1052570586871396599}
   - component: {fileID: 7670519152068919718}
   - component: {fileID: -6751422928783287495}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PistolPickup
   m_TagString: Pistol
   m_Icon: {fileID: 0}
@@ -27,8 +27,8 @@ Transform:
   m_GameObject: {fileID: 5800684236647798385}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.4712, y: 0.18620001, z: 1}
+  m_LocalPosition: {x: 0.0011495, y: -0.00068336, z: 0}
+  m_LocalScale: {x: 0.23654734, y: 0.19901286, z: 0.672209}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -712631045867808456, guid: cd13df8761634394eb2870b8c120ea7d, type: 3}
+  m_Sprite: {fileID: -6938344202705223565, guid: 2ad94f01d9f78ef458bce2149056d98b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -127,15 +127,15 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.008360386, y: -0.007041812}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 0.8828125}
+    oldSize: {x: 3.37, y: 1.99}
     newSize: {x: 1, y: 0.8828125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 0.8828125}
+  m_Size: {x: 3.4468246, y: 2.1784866}
   m_EdgeRadius: 0

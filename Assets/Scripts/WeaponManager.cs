@@ -1,81 +1,110 @@
+using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class WeaponManager : MonoBehaviour
 {
-    public GameObject pistol;
-    public GameObject shotgun;
-    public GameObject pistolEquip;
-    public GameObject shotgunEquip;
+    [System.Serializable]
+    public class WeaponSettings
+    {
+        public string weaponName;
+        public string pickupTag;
+        public GameObject equippedPrefab;
+        public GameObject projectilePrefab;
 
+        public int maxAmmo;
+        public float reloadSpeed;
+
+        public int projectileCount = 1;
+        public float projectileSpread;
+
+        public Sprite[] ammoSprites;
+    }
+
+    [SerializeField] private WeaponSettings[] weapons;
+
+    public GameObject gameMananger;
+
+    private WeaponSettings currentWeapon;
     private GameObject curWeapon;
-
-    public GameObject bullet;
-    private GameObject firedBullet;
-
-    private int pistolMaxAmmo = 10;
-    //private int shotgunMaxAmmo = 2;
-
-    private float time;
-    public float reloadDelay;
+    private SpriteRenderer weaponSpriteRenderer;
+    private Transform bulletSpawnPoint;
+    private float timer;
     private bool isReloading = false;
 
     private int curAmmo;
     private int curMaxAmmo;
 
+    private GameManager gameManagerScript;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        gameManagerScript = gameMananger.GetComponent<GameManager>();
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (isReloading)
         {
-            time += Time.deltaTime;
+            timer += Time.deltaTime;
 
-            if (time >= reloadDelay)
+            if (timer >= currentWeapon.reloadSpeed)
             {
-                reloadWeapon();
-                //reset our timer to 0
-                //time = 0f;
+                completeReload();
             }
         }
     }
 
-
-    //Weapon gameobject is passed from player when they collide with the pickup version of the weapon
+    // Equips a weapon when the player collides with a pickup
     public void equipGun(GameObject weapon)
     {
-        Debug.Log("Weapon equipped");
-
-        //The equipable version of the gameobject is created
-        if (weapon.CompareTag("Pistol") == pistol.CompareTag("Pistol"))
+        if (weapon == null)
         {
-            curWeapon = Instantiate(pistolEquip);
-            curMaxAmmo = pistolMaxAmmo;
+            return;
         }
 
-        else if (weapon.gameObject == shotgun.gameObject)
+        foreach (WeaponSettings settings in weapons)
         {
-            curWeapon = Instantiate(pistolEquip);
-            //curMaxAmmo = shotgunMaxAmmo;
+            if (weapon.CompareTag(settings.pickupTag))
+            {
+                // Removes the previously equipped weapon
+                if (curWeapon != null)
+                {
+                    Destroy(curWeapon);
+                }
+
+                // Assigns the new weapon settings
+                currentWeapon = settings;
+
+                // Resets the reload state
+                timer = 0f;
+                isReloading = false;
+
+                // Creates and attaches the equipped weapon
+                curWeapon = Instantiate(currentWeapon.equippedPrefab);
+
+                curWeapon.transform.position = transform.position;
+                curWeapon.transform.SetParent(transform, true);
+
+                weaponSpriteRenderer = curWeapon.GetComponent<SpriteRenderer>();
+
+                bulletSpawnPoint = curWeapon.transform.Find("BulletSpawnPoint");
+
+                // Assigns ammunition
+                curMaxAmmo = currentWeapon.maxAmmo;
+                curAmmo = curMaxAmmo;
+
+                updateWeaponSprite();
+
+                // Removes the weapon pickup
+                Destroy(weapon);
+
+                Debug.Log("Equipped " + currentWeapon.weaponName);
+
+                gameManagerScript.updateAmmoGUI();
+
+                break;
+            }
         }
-
-        //The original gameobject is destroyed
-        Destroy(weapon.gameObject);
-
-        //The equippable gameObject is attached to the player
-        curWeapon.transform.position = new Vector2(this.transform.position.x, this.transform.position.y);
-        curWeapon.transform.SetParent(this.gameObject.transform);
-
-        Debug.Log("Equip " + curWeapon.name);
-
-        //Weapon ammo is replenished
-        reloadWeapon();
     }
 
     public int getMaxAmmo()
@@ -91,72 +120,121 @@ public class WeaponManager : MonoBehaviour
     public bool getIsReloading()
     {
         return isReloading;
-    }    
+    }
 
-    public void shootWeapon()
+    // Determines whether the weapon can be fired
+    public void filterWeapon(float s)
     {
-        Debug.Log("Fire pressed");
+        if (curWeapon == null || isReloading)
+        {
+            return;
+        }
 
-        //Calls the reload function if ammo is zero
         if (curAmmo <= 0)
         {
-            Debug.Log("Reload");
             reloadWeapon();
-            //isReloading = true;
+            return;
         }
 
-        //Bullet is created after reload is complete
-        else if (curWeapon.CompareTag("Pistol"))
-        {
-            Debug.Log("Shoot Pistol");
-            firedBullet = Instantiate(bullet);
+        moveProjectile(s);
 
-            //Bullet is moved to the player's position
-            firedBullet.transform.position = new Vector2(this.transform.position.x, this.transform.position.y);
-            
-            //Ammo is adjusted after each fire
-            curAmmo--;
+        gameManagerScript.updateAmmoGUI();
+    }
+
+    // Determines the projectile pattern
+    void moveProjectile(float s)
+    {
+        int count = currentWeapon.projectileCount;
+        float spread = currentWeapon.projectileSpread;
+
+        for (int i = 0; i < count; i++)
+        {
+            float angle = 0f;
+
+            if (count > 1)
+            {
+                angle = Mathf.Lerp(-spread, spread, (float)i / (count - 1));
+            }
+
+            spawnBullet(s, angle);
         }
 
-        else if (curWeapon == shotgun)
-        {
+        // Consumes one round regardless of projectile count
+        curAmmo--;
 
+        updateWeaponSprite();
+
+        if (curAmmo <= 0)
+        {
+            reloadWeapon();
         }
     }
 
-    public void reloadWeapon()
+    // Creates an individual projectile
+    void spawnBullet(float s, float angle)
     {
-        isReloading = true;
-
-        if (time >= reloadDelay)
+        if (bulletSpawnPoint == null)
         {
-            if (curWeapon.CompareTag("Pistol"))
-            {
-                Debug.Log("Pistol reload");
-                curAmmo = pistolMaxAmmo;
-            }
-
-            else if (curWeapon.CompareTag("Shotgun"))
-            {
-                Debug.Log("Shotgun reload");
-                //curAmmo = shotgunMaxAmmo;
-            }
-
-            time = 0f;
-            isReloading = false;
+            Debug.LogWarning("BulletSpawnPoint not found.");
+            return;
         }
 
-        ////Ensures ammo capacity matches ammo type
-        //if (curWeapon.CompareTag("Pistol"))
-        //{
-        //    Debug.Log("Pistol reload");
-        //    curAmmo = pistolMaxAmmo;
-        //}
+        GameObject firedBullet = Instantiate(currentWeapon.projectilePrefab, bulletSpawnPoint.position, Quaternion.Euler(0f, 0f, angle));
 
-        //else if (curWeapon.CompareTag("Shotgun"))
-        //{
-        //    Debug.Log("Shotgun reload");
-        //    //curAmmo = shotgunMaxAmmo;
-        //}
+        ProjectileController firedBulletScript = firedBullet.GetComponent<ProjectileController>();
+
+        firedBulletScript.moveBullet(s);
+    }
+
+    // Begins reloading the currently equipped weapon
+    public void reloadWeapon()
+    {
+        if (curWeapon == null || isReloading)
+        {
+            return;
+        }
+
+        if (curAmmo == curMaxAmmo)
+        {
+            return;
+        }
+
+        timer = 0f;
+        isReloading = true;
+
+        gameManagerScript.updateAmmoGUI();
+    }
+
+    // Completes the reload process
+    private void completeReload()
+    {
+        curAmmo = curMaxAmmo;
+
+        timer = 0f;
+        isReloading = false;
+
+        updateWeaponSprite();
+
+        gameManagerScript.updateAmmoGUI();
+
+        Debug.Log("Weapon Reloaded");
+    }
+
+    // Updates the sprite based on remaining ammunition
+    private void updateWeaponSprite()
+    {
+        if (currentWeapon == null || weaponSpriteRenderer == null)
+        {
+            return;
+        }
+
+        if (currentWeapon.ammoSprites == null || currentWeapon.ammoSprites.Length == 0)
+        {
+            return;
+        }
+
+        int spriteIndex = Mathf.Clamp(curAmmo, 0, currentWeapon.ammoSprites.Length - 1);
+
+        weaponSpriteRenderer.sprite = currentWeapon.ammoSprites[spriteIndex];
     }
 }

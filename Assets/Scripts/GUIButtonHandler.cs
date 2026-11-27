@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.SocialPlatforms.Impl;
@@ -10,15 +11,13 @@ public class GUIButtonHandler : MonoBehaviour
     public GameObject pauseMenu;
     public GameObject gameOverMenu;
     public GameObject continueButton;
-    //public GameObject playAgainButton;
 
+    private bool waitingForPlayer = false;
     private bool sceneLoaded = false;
     private bool gamePaused = false;
 
-    //private int curScore;
-    //private int curLives;
-
-    //public string[] levelSceneNames;
+    private GameObject gameManager;
+    private GameManager gameManagerScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,6 +34,7 @@ public class GUIButtonHandler : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //checkForPlayerMovement();
         showPauseMenu();
     }
 
@@ -51,7 +51,9 @@ public class GUIButtonHandler : MonoBehaviour
 
         SceneManager.LoadScene("Level01");
 
-        Time.timeScale = 1;
+        waitingForPlayer = true;
+        Time.timeScale = 0f;
+
         sceneLoaded = true;
     }
 
@@ -70,12 +72,25 @@ public class GUIButtonHandler : MonoBehaviour
 
     public void showGameOver()
     {
-        Time.timeScale = 0;
+        gameManager = GameObject.FindGameObjectWithTag("GameManager"); 
+        gameManagerScript = gameManager.GetComponent<GameManager>();
+
         gameOverMenu.SetActive(true);
 
-        //Show the continue button only if the player won
+        Transform score = gameOverMenu.transform.Find("Score");
+        TMP_Text scoreText = score.GetComponent<TMP_Text>();
 
-        //playAgainButton.SetActive(true);
+        Transform distance = gameOverMenu.transform.Find("Distance");
+        TMP_Text distanceText = distance.GetComponent<TMP_Text>();
+
+        Transform finalScore = gameOverMenu.transform.Find("FinalScore");
+        TMP_Text finalScoreText = finalScore.GetComponent<TMP_Text>();
+
+        scoreText.text = "Score: " + gameManagerScript.getScore();
+        distanceText.text = "Distance Bonus: x " + gameManagerScript.getDistance();
+        finalScoreText.text = "Final Score: " + gameManagerScript.getFinalScore();
+
+        Time.timeScale = 0f;
     }
 
     public void unpauseGame()
@@ -83,6 +98,12 @@ public class GUIButtonHandler : MonoBehaviour
         pauseMenu.SetActive(false);
         Time.timeScale = 1;
         gamePaused = false;
+    }
+
+    public void showMainMenu()
+    {
+        gameOverMenu.SetActive(false);
+        mainMenu.SetActive(true);
     }
 
     public void showPauseMenu()

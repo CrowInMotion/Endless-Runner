@@ -1,71 +1,129 @@
 using System.Runtime.CompilerServices;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 
 public class GameManager : MonoBehaviour
 {
-    public TMP_Text finalScore;
-    public TMP_Text wonLostText;
-    public TMP_Text ammo;
+    public GameObject player;
+    public TMP_Text startPromptText;
+    public TMP_Text distanceText;
+    public TMP_Text currentScoreText;
+    public TMP_Text ammoText;
+
     private GUIButtonHandler menuScript;
     private PlayerController playerControllerScript;
-    private PlayerScore playerScoreScript;
     private WeaponManager weaponManagerScript;
     private int score;
-    private int lives;
+
+    private float prevDistance;
+    private float curDistance;
+    private int farthestDistance;
+
+    //private bool waitingForPlayer = false;
+    //private bool isGameOverVisible = false;
+
+    private bool waitingForPlayer;
+    private bool isGameOverVisible;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        playerControllerScript = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
-        weaponManagerScript = GameObject.FindGameObjectWithTag("Player").GetComponent<WeaponManager>();
+        playerControllerScript = player.GetComponent<PlayerController>();
+        weaponManagerScript = player.GetComponent<WeaponManager>();
         menuScript = GameObject.FindGameObjectWithTag("Menu").GetComponent<GUIButtonHandler>();
-        playerScoreScript = gameObject.GetComponent<PlayerScore>();
+
+        curDistance = player.transform.position.x;
+        prevDistance = curDistance;
 
         menuScript.hideAllMenus();
+
+        waitingForPlayer = true;
+        isGameOverVisible = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        updateAmmo();
+        checkForPlayerMovement();
+        updateDistance();
+        updateAmmoGUI();
     }
 
-    public void loseLife()
+    private void checkForPlayerMovement()
     {
-        //The playerControllerScript adjusts the remaining lives of the player
-        playerControllerScript.changeLife(-1);
-
-        //Clears on screen effects
-        //clearEffects();
+        //Waits for the player to move before unfreezing time
+        if (waitingForPlayer)
+        {
+            if (Input.GetAxisRaw("Horizontal") != 0)
+            {
+                waitingForPlayer = false;
+                Time.timeScale = 1f;
+                startPromptText.gameObject.SetActive(false);
+            }
+        }
     }
 
     public void gameOver()
     {
         menuScript.showGameOver();
-        showFinalScore();
     }
 
-    //Block controller calls this whenever a block is broken
-    public void updateFinalScore()
+    public void updateScore(int value)
     {
-        lives = playerControllerScript.getRemainingLives();
-        score = playerScoreScript.getScore();
-
-        finalScore.text = "Final Score: " + score.ToString();
+        score += value;
+        currentScoreText.text = "Score: " + score.ToString();
     }
 
-    private void updateAmmo()
+    public int getScore()
     {
-        ammo.text = "Ammo: " + weaponManagerScript.getCurAmmo().ToString() + "/" + weaponManagerScript.getMaxAmmo().ToString();
+        return score;
     }
 
-    public void showFinalScore()
+    public int getDistance()
     {
-        //Change final score to visible
-        finalScore.alpha = 1f;
+        return farthestDistance;
+    }
+
+    public int getFinalScore()
+    {
+        int finalScore = score * farthestDistance;
+        return finalScore;
+    }
+
+    private void updateDistance()
+    {
+        if(player.gameObject != null)
+        {
+            //Store player current position
+            curDistance = player.transform.position.x;
+
+            //Check current position x against the previous position x
+            //This prevents the distance value from being updated when player moves backwards
+            if (curDistance > prevDistance)
+            {
+                farthestDistance = (int)curDistance;
+                distanceText.text = farthestDistance.ToString() + "m";
+            }
+
+            prevDistance = curDistance;
+        }
+
+        else if(player.gameObject == null)
+        {
+            if (!isGameOverVisible)
+            {
+                isGameOverVisible = true;
+                gameOver();
+            }
+        }
+    }
+
+    public void updateAmmoGUI()
+    {
+        ammoText.text = "Ammo: " + weaponManagerScript.getCurAmmo() + " / " + weaponManagerScript.getMaxAmmo();
     }
 }

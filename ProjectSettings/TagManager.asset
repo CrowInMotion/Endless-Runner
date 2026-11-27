@@ -13,19 +13,26 @@ TagManager:
   - Pistol
   - PlayerKiller
   - Menu
+  - Collectible
+  - OutOfBounds
+  - Ammo
+  - Projectile
+  - Shotgun
+  - GameManager
+  - FinalScore
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Destructible
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Enemy
+  - Obstacle
+  - Projectile
+  - Player
+  - Ground
+  - EnemyProjectile
   - 
   - 
   - 
