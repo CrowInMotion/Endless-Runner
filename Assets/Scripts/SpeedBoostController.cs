@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class SpeedBoostController : MonoBehaviour
@@ -17,11 +16,6 @@ public class SpeedBoostController : MonoBehaviour
     private float timer;
 
     private bool isActive = false;
-
-    void Start()
-    {
-
-    }
 
     // Update is called once per frame
     void Update()
@@ -47,14 +41,24 @@ public class SpeedBoostController : MonoBehaviour
             player = collision.gameObject;
             playerControllerScript = player.GetComponent<PlayerController>();
 
-            Transform playerPosition = player.transform;
+            Transform powerUpHoldPoint = null;
+
+            foreach (Transform child in player.GetComponentsInChildren<Transform>(true))
+            {
+                if (child.name == "PowerUpHoldPoint")
+                {
+                    powerUpHoldPoint = child;
+                    break;
+                }
+            }
 
             playerControllerScript.movementSpeed += speedBoost;
 
-            //The collectible is attached to the player
-            //This allows the collectible to keep track of the effect fall off
-            this.transform.position = new Vector2(playerPosition.position.x, playerPosition.position.y);
-            this.transform.SetParent(playerPosition);
+            //The collectible is attached to the player's powerUpHoldpoint child on the hand
+            //This allows this collectible to keep track of the effect fall off
+            transform.position = powerUpHoldPoint.position;
+            transform.rotation = powerUpHoldPoint.rotation;
+            transform.SetParent(powerUpHoldPoint, true);
 
             isActive = true;
 
@@ -65,6 +69,7 @@ public class SpeedBoostController : MonoBehaviour
         }
     }
 
+    //Removes boost after the fall off point
     private void removeBoost()
     {
         playerControllerScript.movementSpeed -= speedBoost;

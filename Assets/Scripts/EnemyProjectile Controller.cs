@@ -22,11 +22,9 @@ public class EnemyProjectileController : MonoBehaviour
 
             Debug.Log("Player hit by enemy projectile");
         }
-        else if ((collisionLayers.value &
-                 (1 << collision.gameObject.layer)) != 0)
+        else if ((collisionLayers.value &(1 << collision.gameObject.layer)) != 0)
         {
             Destroy(gameObject);
-
             Debug.Log("Enemy projectile destroyed");
         }
     }

@@ -1,42 +1,27 @@
-using System.Collections;
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
     private Rigidbody2D rb;
-
-    [SerializeField]
-    private int playerLives;
-
     private Animator playerAnimator;
     private WeaponManager weaponManager;
     public GameObject gameMananger;
-    private GameManager gameManagerScript;
-
-    public TMP_Text playerLivesGUI;
 
     //public float defaultSpeed;
     public float movementSpeed;
     public float jumpForce;
 
     public int maxJumps;
-
     private int curJumps;
 
-    private float keyboardInput;
-    private float buttonInput;
     private bool isButtonJump = false;
     private bool isWeaponEquipped = false;
-
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        gameManagerScript = gameMananger.GetComponent<GameManager>();
         rb = GetComponent<Rigidbody2D>();
-        playerAnimator = GetComponent<Animator>();
+        playerAnimator = transform.Find("Agent").GetComponent<Animator>();
         weaponManager = GetComponent<WeaponManager>();
         curJumps = maxJumps;
     }
@@ -47,10 +32,6 @@ public class PlayerController : MonoBehaviour
         //movePlayerLateral();
         jump();
         useWeapon();
-        reloadWeapon();
-
-        //Check for keyboard input every frame
-        keyboardInput = Input.GetAxisRaw("Horizontal");
     }
 
     private void FixedUpdate()
@@ -60,71 +41,21 @@ public class PlayerController : MonoBehaviour
 
     private void movePlayer()
     {
-        float movementInput;
+        float movementInput = Input.GetAxisRaw("Horizontal");
 
-        //Keyboard takes priority when checking if left/right GUI buttons are pressed
-        if (keyboardInput != 0)
+        if (movementInput != 0 && playerAnimator.GetBool("isJumping") == false)
         {
-            movementInput = keyboardInput;
+            playerAnimator.SetBool("isMoving", true);
         }
-        else
+
+        else if (movementInput == 0)
         {
-            movementInput = buttonInput;
+            playerAnimator.SetBool("isMoving", false);
         }
 
         float horizontalVelocity = (movementInput * movementSpeed);
 
         rb.linearVelocity = new Vector2(horizontalVelocity, rb.linearVelocityY);
-    }
-
-    public int getRemainingLives()
-    {
-        return playerLives;
-    }
-
-    public void changeLife(int lifeChange)
-    {
-        //if (lifeChange < 0)
-        //{
-        //    groanAudioClip.Play();
-        //}
-
-        playerLives += lifeChange;
-    }
-
-    //private void movePlayerLateral()
-    //{
-    //    inputHorizontal = Input.GetAxisRaw("Horizontal");
-
-    //    rb.linearVelocity = new Vector2(movementSpeed * inputHorizontal, rb.linearVelocityY);
-
-    //    if (inputHorizontal != 0)
-    //    {
-    //        //playerAnimator.SetBool("isWalking", true);
-    //        //flipPlayerSpire(inputHorizontal);
-    //    }
-    //    else
-    //    {
-    //        //playerAnimator.SetBool("isWalking", false);
-    //    }
-    //}
-
-    //For use when the player uses the onscreen buttons to move
-    public void buttonMoveLeft()
-    {
-        buttonInput = -1f;
-    }
-    public void buttonMoveRight()
-    {
-        buttonInput = 1f;
-    }
-    public void buttonStopMoving()
-    {
-        buttonInput = 0f;
-    }
-    public void buttonJump()
-    {
-        isButtonJump = true;
     }
 
     private void jump()
@@ -134,7 +65,7 @@ public class PlayerController : MonoBehaviour
             if (curJumps != 0)
             {
                 curJumps--;
-                //playerAnimator.SetBool("isJumping", true);
+                playerAnimator.SetBool("isJumping", true);
                 rb.linearVelocity = new Vector2(rb.linearVelocityX, jumpForce);
                 isButtonJump = false;
             }
@@ -152,38 +83,20 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void reloadWeapon()
-    {
-        if (isWeaponEquipped)
-        {
-            if (Input.GetKeyDown(KeyCode.R) && weaponManager.getIsReloading() == false)
-            {
-                weaponManager.reloadWeapon();
-            }
-        }
-    }
-
-    private void flipPlayerSpire(float ih)
-    {
-        if (ih > 0)
-        {
-            transform.eulerAngles = new Vector3(0, 180, 0);
-        }
-        else if (ih < 0)
-        {
-            transform.eulerAngles = new Vector3(0, 0, 0);
-        }
-    }
-
-
-
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.layer == LayerMask.NameToLayer("Obstacle"))
         {
-            curJumps = maxJumps;
-            //playerAnimator.SetBool("isJumping", false);
-            //playerAnimator.SetBool("isWalking", false);
+            //This ensures that the player only regains jump when landing on top of an object
+            foreach (ContactPoint2D contact in collision.contacts)
+            {
+                if (contact.normal.y > 0.7f)
+                {
+                    curJumps = maxJumps;
+                    playerAnimator.SetBool("isJumping", false);
+                    break;
+                }
+            }
         }
     }
     private void OnTriggerEnter2D(Collider2D collision)

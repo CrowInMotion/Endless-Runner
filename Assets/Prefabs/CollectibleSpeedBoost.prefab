@@ -84,7 +84,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 55
+  m_SortingOrder: 43
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2135585597343286014, guid: f11d10a7c535d8e44b94a5c03eaf79a7, type: 3}
   m_Color: {r: 0.78355706, g: 0, b: 1, a: 0}
@@ -164,7 +164,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpeedBoostController
   speedBoost: 5
   fallOff: 5
-  value: 10
+  value: 150
 --- !u!95 &8361476335598358458
 Animator:
   serializedVersion: 7
@@ -213,7 +213,7 @@ Transform:
   m_GameObject: {fileID: 5046103453261537371}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.058, y: 0.078, z: 0}
+  m_LocalPosition: {x: 0.557, y: -0.046, z: 0}
   m_LocalScale: {x: 0.27457693, y: 0.27457693, z: 0.27457693}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -305,7 +305,7 @@ Transform:
   m_GameObject: {fileID: 7889770157498541059}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.057999875, y: 0.0780002, z: 0}
+  m_LocalPosition: {x: 0.5569999, y: -0.046000026, z: 0}
   m_LocalScale: {x: 0.27457693, y: 0.27457693, z: 0.27457693}
   m_ConstrainProportionsScale: 0
   m_Children: []

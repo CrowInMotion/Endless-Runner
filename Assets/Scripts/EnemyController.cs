@@ -18,14 +18,8 @@ public class EnemyController : MonoBehaviour
         gameManager = GameObject.FindGameObjectWithTag("GameManager");
         gameManagerScript = gameManager.GetComponent<GameManager>();
 
+        //Enemy is moved to left
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.left * movementSpeed;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        //Enemy moves left
-        //transform.Translate(Vector2.left * movementSpeed * Time.deltaTime);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

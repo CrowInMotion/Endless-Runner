@@ -1,60 +1,71 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.SocialPlatforms.Impl;
-using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class GUIButtonHandler : MonoBehaviour
 {
-    //public GameObject menu;
     public GameObject mainMenu;
     public GameObject pauseMenu;
     public GameObject gameOverMenu;
-    public GameObject continueButton;
+    public GameObject background;
+    public Canvas topScores;
+    private GameObject gameManager;
+    private GameManager gameManagerScript;
+    private HighScoreManager highScoreManager;
+    private AudioSource audioSource;
+    [SerializeField] private AudioSource musicSource;
 
-    private bool waitingForPlayer = false;
+    [SerializeField] private AudioClip buttonClickSound;
+
+    [SerializeField] private AudioClip menuMusic;
+    [SerializeField] private AudioClip gameplayMusic;
+    [SerializeField] private AudioClip gameOverNoise;
+
     private bool sceneLoaded = false;
     private bool gamePaused = false;
 
-    private GameObject gameManager;
-    private GameManager gameManagerScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        highScoreManager = GetComponent<HighScoreManager>();
+        audioSource = GetComponent<AudioSource>();
+
         mainMenu.SetActive(true);
+        background.SetActive(true);
+        playMusic(menuMusic);
+
+        audioSource.ignoreListenerPause = true;
+        musicSource.ignoreListenerPause = true;
 
         //Start with pause and gameover menu's disabled
         pauseMenu.SetActive(false);
         gameOverMenu.SetActive(false);
 
         sceneLoaded = false;
+        showTopScores();
     }
 
     // Update is called once per frame
     void Update()
     {
-        //checkForPlayerMovement();
         showPauseMenu();
     }
 
     public void loadGame()
     {
-        pauseMenu.SetActive(false);
-        gameOverMenu.SetActive(false);
-        mainMenu.SetActive(false);
-
-        Debug.Log("Hide all menus");
-
-        //need a way to ensure that this menu does not get destroyed between scene loads
+        hideAllMenus();
         DontDestroyOnLoad(gameObject);
 
         SceneManager.LoadScene("Level01");
 
-        waitingForPlayer = true;
+        gamePaused = false;
         Time.timeScale = 0f;
+        AudioListener.pause = false;
 
         sceneLoaded = true;
+        playMusic(gameplayMusic);
     }
 
     public void hideAllMenus()
@@ -62,6 +73,8 @@ public class GUIButtonHandler : MonoBehaviour
         mainMenu.SetActive(false);
         pauseMenu.SetActive(false);
         gameOverMenu.SetActive(false);
+        background.SetActive(false);
+        topScores.enabled = false;
     }
 
     public void exitGame()
@@ -70,9 +83,130 @@ public class GUIButtonHandler : MonoBehaviour
         Debug.Log("Exit Application..");
     }
 
+    public void unpauseGame()
+    {
+        pauseMenu.SetActive(false);
+        topScores.enabled = false;
+        Time.timeScale = 1;
+        gamePaused = false;
+    }
+
+    //Called by showTopScores to ensure that scores are always up to date
+    private void updateHighScores()
+    {
+        List<int> scores = highScoreManager.getHighScores();
+
+        for (int i = 0; i < 5; i++)
+        {
+            TMP_Text scoreText = topScores.transform.Find("Text_Score" + (i + 1)).GetComponent<TMP_Text>();
+
+            if (i < scores.Count)
+            {
+                scoreText.text = (i + 1) + ". " + scores[i];
+            }
+            else
+            {
+                scoreText.text = (i + 1) + ". ---";
+            }
+        }
+    }
+
+    private void showTopScores()
+    {
+        updateHighScores();
+        topScores.enabled = true;
+    }
+
+    //Called by menu buttons to play the audioclip
+    public void playButtonSound()
+    {
+        audioSource.PlayOneShot(buttonClickSound);
+    }
+
+    //Plays the music audioclip that is passed
+    //This allows for different music during gameplay than in a menu
+    private void playMusic(AudioClip music)
+    {
+        if (musicSource.clip == music && musicSource.isPlaying)
+        {
+            return;
+        }
+
+        musicSource.clip = music;
+        musicSource.Play();
+    }
+
+    //This function ensures that no stray audio sources are still playing when returning to the main menu
+    private void stopGameplayAudio()
+    {
+        AudioSource[] audioSources = FindObjectsByType<AudioSource>();
+
+        foreach (AudioSource source in audioSources)
+        {
+            if (!source.transform.IsChildOf(transform))
+            {
+                source.Stop();
+            }
+        }
+    }
+
+    public void showMainMenu()
+    {
+        hideAllMenus();
+
+        sceneLoaded = false;
+        gamePaused = false;
+
+        Time.timeScale = 0f;
+
+        stopGameplayAudio();
+
+        background.SetActive(true);
+        mainMenu.SetActive(true);
+
+        showTopScores();
+        playMusic(menuMusic);
+    }
+
+    public void showPauseMenu()
+    {
+        //look and see if the user paused the game on controller or keyboard
+        if (Input.GetKeyDown(KeyCode.P) || Input.GetKeyDown(KeyCode.Joystick1Button9))
+        {
+            //if the scene is loaded, allows player to pause
+            if (sceneLoaded && !gameOverMenu.activeSelf && !mainMenu.activeSelf)
+            {
+                if (!gamePaused)
+                {
+                    pauseMenu.SetActive(true);
+
+                    showTopScores();
+
+                    Time.timeScale = 0f;
+                    AudioListener.pause = true;
+                    gamePaused = true;
+                }
+                else
+                {
+                    unpauseGame();
+                    AudioListener.pause = false;
+                }
+            }
+        }
+    }
+
     public void showGameOver()
     {
-        gameManager = GameObject.FindGameObjectWithTag("GameManager"); 
+        if (gameOverMenu.activeSelf)
+        {
+            return;
+        }
+
+        audioSource.PlayOneShot(gameOverNoise);
+
+        Time.timeScale = 0f;
+
+        gameManager = GameObject.FindGameObjectWithTag("GameManager");
         gameManagerScript = gameManager.GetComponent<GameManager>();
 
         gameOverMenu.SetActive(true);
@@ -86,47 +220,17 @@ public class GUIButtonHandler : MonoBehaviour
         Transform finalScore = gameOverMenu.transform.Find("FinalScore");
         TMP_Text finalScoreText = finalScore.GetComponent<TMP_Text>();
 
+        // Retrieves the final score
+        int totalScore = gameManagerScript.getFinalScore();
+
+        //Updates the game over menu with relevant text fields
         scoreText.text = "Score: " + gameManagerScript.getScore();
-        distanceText.text = "Distance Bonus: x " + gameManagerScript.getDistance();
-        finalScoreText.text = "Final Score: " + gameManagerScript.getFinalScore();
+        distanceText.text = "Distance Bonus: x " + (gameManagerScript.getDistanceMultiplier().ToString("0.00")) + " (" + gameManagerScript.getDistance() + "m)";
+        finalScoreText.text = "Final Score: " + totalScore;
 
-        Time.timeScale = 0f;
-    }
+        // Saves the final score
+        highScoreManager.addScore(totalScore);
 
-    public void unpauseGame()
-    {
-        pauseMenu.SetActive(false);
-        Time.timeScale = 1;
-        gamePaused = false;
-    }
-
-    public void showMainMenu()
-    {
-        gameOverMenu.SetActive(false);
-        mainMenu.SetActive(true);
-    }
-
-    public void showPauseMenu()
-    {
-        //look and see if the user paused the game on controller or keyboard
-        if (Input.GetKeyDown(KeyCode.P) || Input.GetKeyDown(KeyCode.Joystick1Button9))
-        {
-            //if the scene is loaded, allows player to pause
-            if (sceneLoaded)
-            {
-                if (!gamePaused)
-                {
-                    pauseMenu.SetActive(true);
-
-                    //actually pause the game
-                    Time.timeScale = 0;
-                    gamePaused = true;
-                }
-                else
-                {
-                    unpauseGame();
-                }
-            }
-        }
+        showTopScores();
     }
 }

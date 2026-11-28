@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class WeaponManager : MonoBehaviour
 {
+    //Individual fields for different weapons in the array
     [System.Serializable]
     public class WeaponSettings
     {
@@ -18,27 +19,33 @@ public class WeaponManager : MonoBehaviour
         public float projectileSpread;
 
         public Sprite[] ammoSprites;
+        public AudioClip reloadNoise;
+        public AudioClip fireNoise;
     }
 
-    [SerializeField] private WeaponSettings[] weapons;
+    [SerializeField] 
+    private WeaponSettings[] weapons;
 
+    [SerializeField]
+    private Transform weaponHoldPoint;
     public GameObject gameMananger;
-
+    private GameManager gameManagerScript;
+    private AudioSource audioSource;
     private WeaponSettings currentWeapon;
     private GameObject curWeapon;
     private SpriteRenderer weaponSpriteRenderer;
     private Transform bulletSpawnPoint;
     private float timer;
-    private bool isReloading = false;
-
     private int curAmmo;
     private int curMaxAmmo;
+    private bool isReloading = false;
+    private bool isReloadNoisePlaying = false;
 
-    private GameManager gameManagerScript;
 
     void Start()
     {
         gameManagerScript = gameMananger.GetComponent<GameManager>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -47,9 +54,16 @@ public class WeaponManager : MonoBehaviour
         {
             timer += Time.deltaTime;
 
+            if (!isReloadNoisePlaying)
+            {
+                audioSource.PlayOneShot(currentWeapon.reloadNoise);
+                isReloadNoisePlaying = true;
+            }
+
             if (timer >= currentWeapon.reloadSpeed)
             {
                 completeReload();
+                isReloadNoisePlaying = false;
             }
         }
     }
@@ -79,11 +93,12 @@ public class WeaponManager : MonoBehaviour
                 timer = 0f;
                 isReloading = false;
 
-                // Creates and attaches the equipped weapon
+                // Creates and attaches the equipped weapon to the player
                 curWeapon = Instantiate(currentWeapon.equippedPrefab);
 
-                curWeapon.transform.position = transform.position;
-                curWeapon.transform.SetParent(transform, true);
+                curWeapon.transform.position = weaponHoldPoint.position;
+                curWeapon.transform.rotation = weaponHoldPoint.rotation;
+                curWeapon.transform.SetParent(weaponHoldPoint, true);
 
                 weaponSpriteRenderer = curWeapon.GetComponent<SpriteRenderer>();
 
@@ -147,6 +162,7 @@ public class WeaponManager : MonoBehaviour
         int count = currentWeapon.projectileCount;
         float spread = currentWeapon.projectileSpread;
 
+
         for (int i = 0; i < count; i++)
         {
             float angle = 0f;
@@ -178,6 +194,8 @@ public class WeaponManager : MonoBehaviour
             Debug.LogWarning("BulletSpawnPoint not found.");
             return;
         }
+
+        audioSource.PlayOneShot(currentWeapon.fireNoise);
 
         GameObject firedBullet = Instantiate(currentWeapon.projectilePrefab, bulletSpawnPoint.position, Quaternion.Euler(0f, 0f, angle));
 
@@ -218,7 +236,8 @@ public class WeaponManager : MonoBehaviour
         gameManagerScript.updateAmmoGUI();
 
         Debug.Log("Weapon Reloaded");
-    }
+        isReloadNoisePlaying = false;
+}
 
     // Updates the sprite based on remaining ammunition
     private void updateWeaponSprite()

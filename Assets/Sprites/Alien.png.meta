@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 9db1d27d1756f3549bfc3dc7a5efca71
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2942823943379307754
+    second: Alien_0
+  - first:
+      213: -3620427700229666998
+    second: Alien_1
+  - first:
+      213: -6064842696636490183
+    second: Alien_2
+  - first:
+      213: 568312574599528830
+    second: Alien_3
+  - first:
+      213: 5616865980521103154
+    second: Alien_4
+  - first:
+      213: 1385746534647897815
+    second: Alien_5
+  - first:
+      213: 8333473628666599317
+    second: Alien_6
+  - first:
+      213: -975394636615239872
+    second: Alien_7
+  - first:
+      213: 3984287553000486061
+    second: Alien_8
+  - first:
+      213: 50713712200906357
+    second: Alien_9
+  - first:
+      213: 2889786350598334979
+    second: Alien_10
+  - first:
+      213: -7231409721203779524
+    second: Alien_11
+  - first:
+      213: 6262224847846906635
+    second: Alien_12
+  - first:
+      213: 2810330045207823116
+    second: Alien_13
+  - first:
+      213: -1110578057744408522
+    second: Alien_14
+  - first:
+      213: 9015844012007861791
+    second: Alien_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Alien_Head
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 730
+        width: 255
+        height: 282
+      alignment: 9
+      pivot: {x: 0.70431006, y: 0.113707416}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 613bc5a173df827d0800000000000000
+      internalID: -2942823943379307754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_Neck
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 819
+        width: 32
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1587916}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4783d04038a1cdc0800000000000000
+      internalID: -3620427700229666998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_L_Shoulder
+      rect:
+        serializedVersion: 2
+        x: 1457
+        y: 698
+        width: 40
+        height: 123
+      alignment: 9
+      pivot: {x: 0.4354187, y: 0.86412877}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93e1c5843b955dba0800000000000000
+      internalID: -6064842696636490183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_R_Shoulder
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 676
+        width: 35
+        height: 105
+      alignment: 9
+      pivot: {x: 0.46050328, y: 0.83715993}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e71846a864d03e700800000000000000
+      internalID: 568312574599528830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_R_Hand
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 512
+        width: 127
+        height: 55
+      alignment: 9
+      pivot: {x: 0.93100095, y: 0.40698907}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23fbfef89dd13fd40800000000000000
+      internalID: 5616865980521103154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_R_Forearm
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 513
+        width: 98
+        height: 28
+      alignment: 9
+      pivot: {x: 0.91238153, y: 0.60962135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de9a6a91292b3310800000000000000
+      internalID: 1385746534647897815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_Torso
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 476
+        width: 116
+        height: 157
+      alignment: 9
+      pivot: {x: 0.6234815, y: 0.08618961}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59712c5dc1276a370800000000000000
+      internalID: 8333473628666599317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_L_Hand
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 522
+        width: 152
+        height: 66
+      alignment: 9
+      pivot: {x: 0.93415433, y: 0.43024236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0473ab0feb3b672f0800000000000000
+      internalID: -975394636615239872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_L_Forearm
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 536
+        width: 122
+        height: 39
+      alignment: 9
+      pivot: {x: 0.91931355, y: 0.6180545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da4ba977b680b4730800000000000000
+      internalID: 3984287553000486061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_Hips
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 333
+        width: 97
+        height: 81
+      alignment: 9
+      pivot: {x: 0.46608144, y: 0.7843368}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 576f9f04adb24b000800000000000000
+      internalID: 50713712200906357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_R_Thigh
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 300
+        width: 38
+        height: 114
+      alignment: 9
+      pivot: {x: 0.54038763, y: 0.8814277}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30aaf2800659a1820800000000000000
+      internalID: 2889786350598334979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_L_Thigh
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 295
+        width: 44
+        height: 119
+      alignment: 9
+      pivot: {x: 0.5348816, y: 0.8868954}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3897561c2fd4ab90800000000000000
+      internalID: -7231409721203779524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_R_Leg
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 94
+        width: 37
+        height: 109
+      alignment: 9
+      pivot: {x: 0.4010257, y: 0.8758548}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0b1a870254e7e650800000000000000
+      internalID: 6262224847846906635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_L_Leg
+      rect:
+        serializedVersion: 2
+        x: 1315
+        y: 154
+        width: 41
+        height: 113
+      alignment: 9
+      pivot: {x: 0.42118725, y: 0.8963355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c03483e494c400720800000000000000
+      internalID: 2810330045207823116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_R_Foot
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 74
+        width: 78
+        height: 40
+      alignment: 9
+      pivot: {x: 0.82792467, y: 0.66625786}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6302dccf32f6690f0800000000000000
+      internalID: -1110578057744408522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Alien_L_Foot
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 73
+        width: 87
+        height: 42
+      alignment: 9
+      pivot: {x: 0.8469224, y: 0.6583417}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1eaf066c56be1d70800000000000000
+      internalID: 9015844012007861791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f5129e66b2d775343b579a714598a75e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Alien_Head: -2942823943379307754
+      Alien_Hips: 50713712200906357
+      Alien_L_Foot: 9015844012007861791
+      Alien_L_Forearm: 3984287553000486061
+      Alien_L_Hand: -975394636615239872
+      Alien_L_Leg: 2810330045207823116
+      Alien_L_Shoulder: -6064842696636490183
+      Alien_L_Thigh: -7231409721203779524
+      Alien_Neck: -3620427700229666998
+      Alien_R_Foot: -1110578057744408522
+      Alien_R_Forearm: 1385746534647897815
+      Alien_R_Hand: 5616865980521103154
+      Alien_R_Leg: 6262224847846906635
+      Alien_R_Shoulder: 568312574599528830
+      Alien_R_Thigh: 2889786350598334979
+      Alien_Torso: 8333473628666599317
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

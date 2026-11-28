@@ -18,6 +18,7 @@ public class ProjectileController : MonoBehaviour
 
     void Update()
     {
+        //Bullet is moved to the right
         if (isBulletMoving)
         {
             transform.Translate(Vector2.right * travelSpeed * Time.deltaTime, Space.Self);
@@ -36,6 +37,7 @@ public class ProjectileController : MonoBehaviour
     // Destroys the projectile upon hitting a valid object
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        //Filters the objects that destroys the bullet upon colliding
         if ((collisionLayers.value & (1 << collision.gameObject.layer)) != 0)
         {
             Destroy(gameObject);

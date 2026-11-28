@@ -1,9 +1,5 @@
-using System.Runtime.CompilerServices;
 using TMPro;
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
 
 public class GameManager : MonoBehaviour
 {
@@ -18,12 +14,8 @@ public class GameManager : MonoBehaviour
     private WeaponManager weaponManagerScript;
     private int score;
 
-    private float prevDistance;
     private float curDistance;
     private int farthestDistance;
-
-    //private bool waitingForPlayer = false;
-    //private bool isGameOverVisible = false;
 
     private bool waitingForPlayer;
     private bool isGameOverVisible;
@@ -37,7 +29,7 @@ public class GameManager : MonoBehaviour
         menuScript = GameObject.FindGameObjectWithTag("Menu").GetComponent<GUIButtonHandler>();
 
         curDistance = player.transform.position.x;
-        prevDistance = curDistance;
+        farthestDistance = (int)curDistance;
 
         menuScript.hideAllMenus();
 
@@ -83,36 +75,36 @@ public class GameManager : MonoBehaviour
         return score;
     }
 
-    public int getDistance()
+    public float getDistance()
     {
         return farthestDistance;
     }
 
+    public float getDistanceMultiplier()
+    {
+        return 1f + (farthestDistance / 100f);
+    }
+
     public int getFinalScore()
     {
-        int finalScore = score * farthestDistance;
-        return finalScore;
+        return Mathf.RoundToInt(score * getDistanceMultiplier());
     }
 
     private void updateDistance()
     {
-        if(player.gameObject != null)
+        if (player != null)
         {
-            //Store player current position
+            // Store player's current position
             curDistance = player.transform.position.x;
 
-            //Check current position x against the previous position x
-            //This prevents the distance value from being updated when player moves backwards
-            if (curDistance > prevDistance)
+            // Only update when the player reaches a new farthest distance
+            if ((int)curDistance > farthestDistance)
             {
                 farthestDistance = (int)curDistance;
                 distanceText.text = farthestDistance.ToString() + "m";
             }
-
-            prevDistance = curDistance;
         }
-
-        else if(player.gameObject == null)
+        else
         {
             if (!isGameOverVisible)
             {

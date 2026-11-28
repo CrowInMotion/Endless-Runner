@@ -41,6 +41,7 @@ public class PlayerKillerController : MonoBehaviour
     {
         if (player)
         {
+            //Calculates the player follow speed
             leadDistance = player.position.x - transform.position.x;
 
             if (leadDistance > maxLeadDistance)
@@ -59,12 +60,14 @@ public class PlayerKillerController : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        //Player is destroyed when colliding
         if (collision.CompareTag("Player"))
         {
             Destroy(collision.gameObject);
             gameManagerScript.gameOver();
         }
 
+        //Ensure that all objects assigned within the destructible layer are destroyed
         if ((destructibleLayers.value & (1 << collision.gameObject.layer)) != 0)
         {
             Destroy(collision.gameObject);
