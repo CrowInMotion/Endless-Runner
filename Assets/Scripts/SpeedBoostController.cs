@@ -65,7 +65,7 @@ public class SpeedBoostController : MonoBehaviour
             GameObject gameManager = GameObject.FindGameObjectWithTag("GameManager");
             GameManager gameManagerScript = gameManager.GetComponent<GameManager>();
 
-            gameManagerScript.updateScore(value);
+            gameManagerScript.updateScore(value, this.gameObject.transform);
         }
     }
 

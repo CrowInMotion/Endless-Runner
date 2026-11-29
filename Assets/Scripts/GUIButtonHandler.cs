@@ -1,7 +1,7 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Collections.Generic;
 
 public class GUIButtonHandler : MonoBehaviour
 {
@@ -10,7 +10,6 @@ public class GUIButtonHandler : MonoBehaviour
     public GameObject gameOverMenu;
     public GameObject background;
     public Canvas topScores;
-    private GameObject gameManager;
     private GameManager gameManagerScript;
     private HighScoreManager highScoreManager;
     private AudioSource audioSource;
@@ -58,6 +57,8 @@ public class GUIButtonHandler : MonoBehaviour
         hideAllMenus();
         DontDestroyOnLoad(gameObject);
 
+        gameManagerScript = null;
+
         SceneManager.LoadScene("Level01");
 
         gamePaused = false;
@@ -66,6 +67,11 @@ public class GUIButtonHandler : MonoBehaviour
 
         sceneLoaded = true;
         playMusic(gameplayMusic);
+    }
+
+    public void setGameManager(GameManager manager)
+    {
+        gameManagerScript = manager;
     }
 
     public void hideAllMenus()
@@ -81,14 +87,6 @@ public class GUIButtonHandler : MonoBehaviour
     {
         Application.Quit();
         Debug.Log("Exit Application..");
-    }
-
-    public void unpauseGame()
-    {
-        pauseMenu.SetActive(false);
-        topScores.enabled = false;
-        Time.timeScale = 1;
-        gamePaused = false;
     }
 
     //Called by showTopScores to ensure that scores are always up to date
@@ -150,9 +148,30 @@ public class GUIButtonHandler : MonoBehaviour
         }
     }
 
+    public void unpauseGame()
+    {
+        pauseMenu.SetActive(false);
+        topScores.enabled = false;
+
+        if (gameManagerScript != null)
+        {
+            gameManagerScript.showPopupScores();
+        }
+
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+
+        gamePaused = false;
+    }
+
     public void showMainMenu()
     {
         hideAllMenus();
+
+        if (gameManagerScript != null)
+        {
+            gameManagerScript.hideHUD();
+        }
 
         sceneLoaded = false;
         gamePaused = false;
@@ -179,6 +198,7 @@ public class GUIButtonHandler : MonoBehaviour
                 if (!gamePaused)
                 {
                     pauseMenu.SetActive(true);
+                    gameManagerScript.hidePopupScores();
 
                     showTopScores();
 
@@ -189,7 +209,6 @@ public class GUIButtonHandler : MonoBehaviour
                 else
                 {
                     unpauseGame();
-                    AudioListener.pause = false;
                 }
             }
         }
@@ -197,18 +216,21 @@ public class GUIButtonHandler : MonoBehaviour
 
     public void showGameOver()
     {
-        if (gameOverMenu.activeSelf)
+        if (gameOverMenu.activeSelf || gameManagerScript == null)
         {
             return;
         }
+
+        hideAllMenus();
+        stopGameplayAudio();
+
+        gamePaused = false;
 
         audioSource.PlayOneShot(gameOverNoise);
 
         Time.timeScale = 0f;
 
-        gameManager = GameObject.FindGameObjectWithTag("GameManager");
-        gameManagerScript = gameManager.GetComponent<GameManager>();
-
+        gameManagerScript.hidePopupScores();
         gameOverMenu.SetActive(true);
 
         Transform score = gameOverMenu.transform.Find("Score");

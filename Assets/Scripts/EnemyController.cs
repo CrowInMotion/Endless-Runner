@@ -27,7 +27,7 @@ public class EnemyController : MonoBehaviour
         //Destroys this enemy object if touching a projectile
         if (collision.gameObject.CompareTag("Projectile"))
         {
-            gameManagerScript.updateScore(value);
+            gameManagerScript.updateScore(value, this.gameObject.transform);
 
             Destroy(this.gameObject);
         }
